@@ -146,7 +146,17 @@ class NewTestFlake8Pep3101(unittest.TestCase):
         a = 'my string %s %s'
         a % ('3', '4', )
         """
-        self.check_code(source, 'S001')
+        self.check_code(source, 'S002')
+
+    def test_modulo_between_variables(self):
+        source = """
+        def modulo(foo: int, bar: int) -> int:
+            return foo % bar
+        """
+        self.check_code(source, 'S002')
+
+    def test_left_hand_expression(self):
+        self.check_code('index = (index + 1) % size')
 
     def test_right_hand_number_modulo(self):
         source = """
