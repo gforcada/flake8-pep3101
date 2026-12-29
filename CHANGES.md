@@ -2,8 +2,8 @@
 
 ## 3.1.1 (unreleased)
 
-
-- Nothing changed yet.
+- Report possible percent formatting with a variable as `S002` so it can be
+  ignored separately from string literals (`S001`). #25 @ebb390
 
 
 ## 3.1.0 (2026-11-01)

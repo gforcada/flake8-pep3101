@@ -7,6 +7,7 @@ class Flake8Pep3101:
     name = 'flake8_pep3101'
     version = '1.2.1'
     message = 'S001 found modulo formatter'
+    variable_message = 'S002 possible modulo formatter with a variable'
 
     def __init__(self, tree, filename):
         self.filename = filename
@@ -26,13 +27,14 @@ class Flake8Pep3101:
                 if self._is_modulo_variable_and_number(stmt):
                     continue
 
-                if isinstance(stmt.left, ast.Name) or self.is_text(stmt.left):
-                    yield (
-                        stmt.lineno,
-                        stmt.col_offset,
-                        self.message,
-                        type(self),
-                    )
+                if self.is_text(stmt.left):
+                    message = self.message
+                elif isinstance(stmt.left, ast.Name):
+                    message = self.variable_message
+                else:
+                    continue
+
+                yield stmt.lineno, stmt.col_offset, message, type(self)
 
     @staticmethod
     def _is_module_operation(stmt):

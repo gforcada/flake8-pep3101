@@ -31,6 +31,16 @@ pip install flake8-pep3101
 - Python 3.11+ and pypy3
 - flake8
 
+## Error codes
+
+- `S001` flags a string literal on the left of `%`, as in `"Hello %s" % name`.
+- `S002` flags a possible format string stored in a variable, as in `template % name`.
+  This can also be numeric modulo, such as `count % size`.
+
+Both checks are enabled by default. Use `--extend-ignore=S002` to keep only
+literal checks from this plugin. For individual variable expressions, change
+`# noqa: S001` to `# noqa: S002`.
+
 ## Extras
 
 If you want to check whether your new style formatting are correctly defined,
